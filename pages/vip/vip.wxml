@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="user-header">
+    <view class="header-bg"></view>
+    <view class="user-section">
+      <view class="user-avatar">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{ userInfo.nickName || '用户' }}</text>
+        <view class="user-status">
+          <text class="status-normal">普通用户</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <text class="section-title">使用统计</text>
+    <view class="stats-card card">
+      <view class="stats-item">
+        <text class="stats-value">{{ remainingCount }}</text>
+        <text class="stats-label">今日剩余</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-value">{{ usedCount }}</text>
+        <text class="stats-label">今日已用</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-value">{{ historyCount }}</text>
+        <text class="stats-label">历史记录</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="usage-tips card">
+    <view class="tips-header">
+      <text class="tips-icon">💡</text>
+      <text class="tips-title">使用说明</text>
+    </view>
+    <view class="tips-list">
+      <text class="tip-item">• 每位用户每天可免费使用10次</text>
+      <text class="tip-item">• 明天00:00自动刷新使用次数</text>
+      <text class="tip-item">• 图片和视频去水印均计入使用次数</text>
+      <text class="tip-item">• 处理后的文件保存在历史记录中</text>
+    </view>
+  </view>
+
+  <view class="about-section card">
+    <text class="section-title">其他</text>
+    <view class="about-item" bindtap="showTerms">
+      <text class="about-text">服务协议</text>
+      <text class="about-arrow">→</text>
+    </view>
+    <view class="about-item" bindtap="showPrivacy">
+      <text class="about-text">隐私政策</text>
+      <text class="about-arrow">→</text>
+    </view>
+    <view class="about-item" bindtap="showHelp">
+      <text class="about-text">帮助中心</text>
+      <text class="about-arrow">→</text>
+    </view>
+    <view class="about-item" bindtap="showAbout">
+      <text class="about-text">关于我们</text>
+      <text class="about-arrow">→</text>
+    </view>
+    <view class="about-item" bindtap="clearHistory">
+      <text class="about-text danger">清空历史记录</text>
+      <text class="about-arrow">→</text>
+    </view>
+  </view>
+</view>

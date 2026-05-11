@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="canvas-section" wx:if="{{ imageSrc }}">
+    <canvas 
+      canvas-id="imageCanvas" 
+      class="image-canvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    ></canvas>
+    
+    <view class="mask-overlay" wx:if="{{ showMask }}">
+      <view 
+        class="mask-box"
+        style="left: {{ maskBox.x }}px; top: {{ maskBox.y }}px; width: {{ maskBox.width }}px; height: {{ maskBox.height }}px;"
+      ></view>
+    </view>
+
+    <view class="tools-bar">
+      <view class="tool-item {{ currentTool === 'brush' ? 'active' : '' }}" bindtap="selectTool('brush')">
+        <text class="tool-icon">✏️</text>
+        <text class="tool-name">画笔</text>
+      </view>
+      <view class="tool-item {{ currentTool === 'eraser' ? 'active' : '' }}" bindtap="selectTool('eraser')">
+        <text class="tool-icon">🧹</text>
+        <text class="tool-name">橡皮</text>
+      </view>
+      <view class="tool-item" bindtap="clearMask">
+        <text class="tool-icon">🗑️</text>
+        <text class="tool-name">清除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="upload-section" wx:else>
+    <view class="upload-card" bindtap="chooseImage">
+      <view class="upload-icon">📷</view>
+      <text class="upload-title">选择图片</text>
+      <text class="upload-desc">从相册选择或拍照</text>
+    </view>
+  </view>
+
+  <view class="algorithm-section" wx:if="{{ imageSrc }}">
+    <text class="section-title">选择算法</text>
+    <view class="algorithm-list">
+      <view 
+        class="algorithm-item {{ selectedAlgorithm === 'repair' ? 'active' : '' }}"
+        bindtap="selectAlgorithm('repair')"
+      >
+        <view class="algorithm-icon">🔧</view>
+        <text class="algorithm-name">修复算法</text>
+        <text class="algorithm-desc">智能修复水印区域</text>
+      </view>
+      <view 
+        class="algorithm-item {{ selectedAlgorithm === 'blur' ? 'active' : '' }}"
+        bindtap="selectAlgorithm('blur')"
+      >
+        <view class="algorithm-icon">✨</view>
+        <text class="algorithm-name">模糊算法</text>
+        <text class="algorithm-desc">模糊水印区域</text>
+      </view>
+      <view 
+        class="algorithm-item {{ selectedAlgorithm === 'replace' ? 'active' : '' }}"
+        bindtap="selectAlgorithm('replace')"
+      >
+        <view class="algorithm-icon">🔄</view>
+        <text class="algorithm-name">替换算法</text>
+        <text class="algorithm-desc">替换水印内容</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-section" wx:if="{{ imageSrc }}">
+    <view class="btn-action btn-back" bindtap="goBack">
+      重新选择
+    </view>
+    <view class="btn-action btn-process" bindtap="processImage">
+      <text wx:if="{{ isProcessing }}">处理中...</text>
+      <text wx:else>一键去水印</text>
+    </view>
+  </view>
+</view>

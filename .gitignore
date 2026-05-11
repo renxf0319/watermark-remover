@@ -1,0 +1,28 @@
+# 微信小程序编译输出
+*.ide
+.vscode/
+
+# 微信小程序开发者工具
+*.wlx
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# 依赖目录
+node_modules/
+
+# 编译输出
+dist/
+
+# 测试覆盖率
+coverage/
+
+# 微信开发者工具的本地配置
+project.config.json.local

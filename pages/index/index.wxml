@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="hero-section">
+    <view class="hero-bg"></view>
+    <view class="hero-content">
+      <view class="logo">
+        <view class="logo-icon">✨</view>
+      </view>
+      <text class="hero-title">魔法去水印</text>
+      <text class="hero-subtitle">轻松去除图片和视频中的水印</text>
+    </view>
+  </view>
+
+  <view class="feature-section">
+    <view class="feature-card image-card" bindtap="goToImageRemove">
+      <view class="feature-icon image-icon">🖼️</view>
+      <view class="feature-info">
+        <text class="feature-title">图片去水印</text>
+        <text class="feature-desc">智能识别水印区域，一键去除</text>
+      </view>
+      <view class="feature-arrow">→</view>
+    </view>
+
+    <view class="feature-card video-card" bindtap="goToVideoRemove">
+      <view class="feature-icon video-icon">🎬</view>
+      <view class="feature-info">
+        <text class="feature-title">视频去水印</text>
+        <text class="feature-desc">支持时间轴标记，精准去除水印</text>
+      </view>
+      <view class="feature-arrow">→</view>
+    </view>
+  </view>
+
+  <view class="credits-section card">
+    <view class="credits-header">
+      <text class="credits-title">今日剩余次数</text>
+      <text class="credits-count">{{ remainingCount }}</text>
+    </view>
+    <view class="credits-tips">
+      <text>每位用户每天可免费使用10次</text>
+      <text>明天00:00自动刷新次数</text>
+    </view>
+  </view>
+
+  <view class="tutorial-section card">
+    <text class="title">使用教程</text>
+    <view class="tutorial-steps">
+      <view class="tutorial-step">
+        <view class="step-num">1</view>
+        <text class="step-text">选择图片或视频</text>
+      </view>
+      <view class="tutorial-step">
+        <view class="step-num">2</view>
+        <text class="step-text">框选水印区域</text>
+      </view>
+      <view class="tutorial-step">
+        <view class="step-num">3</view>
+        <text class="step-text">一键去除水印</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-section card" wx:if="{{ historyList.length > 0 }}">
+    <view class="history-header">
+      <text class="title">历史记录</text>
+      <text class="history-clear" bindtap="clearHistory">清空</text>
+    </view>
+    <scroll-view scroll-x class="history-scroll">
+      <view class="history-list">
+        <view class="history-item" wx:for="{{ historyList }}" wx:key="id" bindtap="previewHistory" data-item="{{ item }}">
+          <image class="history-image" src="{{ item.resultUrl }}" mode="aspectFill" />
+          <view class="history-type">{{ item.type === 'image' ? '图片' : '视频' }}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

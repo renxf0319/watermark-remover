@@ -1,0 +1,79 @@
+<view class="container">
+  <view class="result-section">
+    <view class="result-header">
+      <text class="result-title">处理完成</text>
+      <text class="result-badge">✨ 魔法去水印成功</text>
+    </view>
+
+    <view class="compare-section">
+      <view class="compare-tabs">
+        <view 
+          class="tab-item {{ activeTab === 'original' ? 'active' : '' }}"
+          bindtap="switchTab('original')"
+        >
+          原图
+        </view>
+        <view 
+          class="tab-item {{ activeTab === 'result' ? 'active' : '' }}"
+          bindtap="switchTab('result')"
+        >
+          去水印后
+        </view>
+      </view>
+
+      <view class="media-container">
+        <image 
+          wx:if="{{ type === 'image' }}"
+          class="result-image" 
+          src="{{ activeTab === 'original' ? originalUrl : resultUrl }}" 
+          mode="widthFix"
+        />
+        <video 
+          wx:else
+          class="result-video"
+          src="{{ activeTab === 'original' ? originalUrl : resultUrl }}"
+          controls
+        />
+      </view>
+    </view>
+
+    <view class="action-section">
+      <view class="btn-action btn-save" bindtap="saveToAlbum">
+        <text class="btn-icon">💾</text>
+        <text>保存到相册</text>
+      </view>
+      <view class="btn-action btn-share" bindtap="shareToFriend">
+        <text class="btn-icon">📤</text>
+        <text>分享给好友</text>
+      </view>
+    </view>
+
+    <view class="tip-section">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">提示：去水印效果取决于水印位置和图片/视频质量</text>
+    </view>
+  </view>
+
+  <view class="more-section card">
+    <text class="section-title">继续处理</text>
+    <view class="more-actions">
+      <view class="more-item" bindtap="goToImageRemove">
+        <view class="more-icon">🖼️</view>
+        <text class="more-name">图片去水印</text>
+      </view>
+      <view class="more-item" bindtap="goToVideoRemove">
+        <view class="more-icon">🎬</view>
+        <text class="more-name">视频去水印</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="vip-promo card">
+    <view class="vip-icon">⭐</view>
+    <view class="vip-info">
+      <text class="vip-title">开通VIP会员</text>
+      <text class="vip-desc">无限次去水印，畅享极致体验</text>
+    </view>
+    <view class="btn-vip" bindtap="goToVip">立即开通</view>
+  </view>
+</view>

@@ -1,0 +1,104 @@
+<view class="container">
+  <view class="video-section" wx:if="{{ videoSrc }}">
+    <video 
+      id="videoPlayer"
+      class="video-player"
+      src="{{ videoSrc }}"
+      controls
+      bindtimeupdate="onTimeUpdate"
+      bindloadedmetadata="onLoadedMetadata"
+    ></video>
+    
+    <view class="timeline-section">
+      <view class="timeline-bar">
+        <view class="timeline-progress" style="width: {{ progress }}%"></view>
+        <view class="timeline-markers">
+          <view 
+            class="marker start" 
+            style="left: {{ timeRange.start / duration * 100 }}%"
+            bindtap="setMarker('start')"
+          ></view>
+          <view 
+            class="marker end" 
+            style="left: {{ timeRange.end / duration * 100 }}%"
+            bindtap="setMarker('end')"
+          ></view>
+        </view>
+        <view class="timeline-highlight" style="left: {{ timeRange.start / duration * 100 }}%; width: {{ (timeRange.end - timeRange.start) / duration * 100 }}%"></view>
+      </view>
+      <view class="timeline-info">
+        <text class="time-text">{{ formatTime(timeRange.start) }}</text>
+        <text class="time-text">→</text>
+        <text class="time-text">{{ formatTime(timeRange.end) }}</text>
+      </view>
+    </view>
+
+    <view class="mask-section">
+      <view class="mask-preview">
+        <view class="preview-label">水印区域预览</view>
+        <view class="preview-canvas">
+          <view 
+            class="preview-mask"
+            style="left: {{ maskPosition.x }}%; top: {{ maskPosition.y }}%; width: {{ maskPosition.width }}%; height: {{ maskPosition.height }}%;"
+          ></view>
+        </view>
+      </view>
+      <view class="mask-controls">
+        <view class="control-item">
+          <text class="control-label">X位置</text>
+          <slider 
+            min="0" 
+            max="100" 
+            value="{{ maskPosition.x }}" 
+            bindchange="onMaskXChange"
+          />
+        </view>
+        <view class="control-item">
+          <text class="control-label">Y位置</text>
+          <slider 
+            min="0" 
+            max="100" 
+            value="{{ maskPosition.y }}" 
+            bindchange="onMaskYChange"
+          />
+        </view>
+        <view class="control-item">
+          <text class="control-label">宽度</text>
+          <slider 
+            min="10" 
+            max="50" 
+            value="{{ maskPosition.width }}" 
+            bindchange="onMaskWidthChange"
+          />
+        </view>
+        <view class="control-item">
+          <text class="control-label">高度</text>
+          <slider 
+            min="5" 
+            max="30" 
+            value="{{ maskPosition.height }}" 
+            bindchange="onMaskHeightChange"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="upload-section" wx:else>
+    <view class="upload-card" bindtap="chooseVideo">
+      <view class="upload-icon">🎬</view>
+      <text class="upload-title">选择视频</text>
+      <text class="upload-desc">从相册选择视频（支持MP4格式）</text>
+    </view>
+  </view>
+
+  <view class="action-section" wx:if="{{ videoSrc }}">
+    <view class="btn-action btn-back" bindtap="goBack">
+      重新选择
+    </view>
+    <view class="btn-action btn-process" bindtap="processVideo">
+      <text wx:if="{{ isProcessing }}">处理中...</text>
+      <text wx:else>一键去水印</text>
+    </view>
+  </view>
+</view>
